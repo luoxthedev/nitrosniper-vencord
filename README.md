@@ -17,21 +17,45 @@ A Vencord plugin that automatically detects and redeems Discord Nitro gift links
 
 ## Installation
 
-1. Make sure you have [Vencord](https://docs.vencord.dev/installing/) installed and working.
+> [!IMPORTANT]
+> You **must** have the self-built (injected) version of Vencord installed — not the web/browser version. Custom plugins only work with the desktop client patcher. Follow the [official Vencord installation guide](https://docs.vencord.dev/installing/) to build and inject Vencord into Discord Desktop or Vesktop.
 
-2. Open your Vencord userplugins folder:
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (v18 or higher)
+- [pnpm](https://pnpm.io/installation)
+- [Git](https://git-scm.com/downloads)
+
+### Steps
+
+1. Build Vencord from source if you haven't already:
+   ```bash
+   git clone https://github.com/Vendicated/Vencord
+   cd Vencord
+   pnpm install --frozen-lockfile
+   pnpm build
+   pnpm inject
+   ```
+
+2. Navigate to your Vencord `userplugins` folder:
    - **Windows:** `%APPDATA%\vencord\userplugins\`
    - **Linux:** `~/.config/vencord/userplugins/`
    - **macOS:** `~/Library/Application Support/vencord/userplugins/`
 
-3. Clone this repo into that folder:
+3. Clone this repository into `userplugins`:
    ```bash
    git clone https://github.com/luoxthedev/nitrosniper-vencord.git
    ```
 
-4. Rebuild Vencord (or restart Discord if using the dev mode).
+4. Rebuild Vencord:
+   ```bash
+   cd /path/to/Vencord
+   pnpm build
+   ```
 
-5. Enable **NitroSniper** in Vencord Settings > Plugins.
+5. Restart Discord.
+
+6. Enable **NitroSniper** in Vencord Settings > Plugins.
 
 ## Settings
 
