@@ -1,0 +1,28 @@
+/*
+Made with ❤️ by neoarz
+I am not responsible for any damage caused by this plugin; use at your own risk
+Vencord does not endorse/support this plugin (Works with Equicord as well)
+dm @neoarz if u need help or have any questions
+https://github.com/neoarz/NitroSniper
+*/
+
+import { RestAPI } from "@webpack/common";
+
+import type { GiftCodeResolution } from "./types";
+
+export async function resolveGiftType(code: string): Promise<string | null> {
+    try {
+        const { body } = await RestAPI.get({
+            url: `/entitlements/gift-codes/${code}`,
+            query: {
+                with_application: false,
+                with_subscription_plan: true
+            },
+            oldFormErrors: true
+        });
+
+        return body.subscription_plan?.name ?? body.store_listing?.sku?.name ?? null;
+    } catch {
+        return null;
+    }
+}
