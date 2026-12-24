@@ -1,5 +1,8 @@
 # NitroSniper
 
+> [!NOTE]
+> **Using Discord Phoenix (the new Rust client)?** The version for [Equicord-2](https://github.com/Equicord/Equicord-2) is in the [`phoenix/`](phoenix/) folder. It is experimental. The rest of this page is about the Vencord version.
+
 A Vencord plugin that automatically detects and redeems Discord Nitro gift links sent in chat (DMs and servers).
 
 > [!CAUTION]
